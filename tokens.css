@@ -1,0 +1,26 @@
+/* son adam: marka degiskenleri */
+:root{
+  --hali:#27A05A;   /* zemin, sahanin kendisi */
+  --golge:#0B5A32;  /* halinin golgesi, yesil ustunde ikinci ton */
+  --cizgi:#F7F9F4;  /* kirec beyazi: yazi, saha cizgisi, kart */
+  --yelek:#FF4F9A;  /* yalniz bos yer, son adam ve ana buton */
+  --gece:#14233A;   /* metin ve yeleksiz takim */
+  --font:'Roboto Flex',Roboto,system-ui,sans-serif;
+  --dar:25%;        /* baslik ve logo: 680 */
+  --duz:100%;       /* metin: 450-600 */
+  --kose:14px;
+  --hizli:160ms; --dusus:800ms; --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--font);font-stretch:var(--duz);font-weight:500;color:var(--gece);-webkit-font-smoothing:antialiased}
+/* logo: cumlenin noktasi bos bir yerdir */
+.logo{font-stretch:25%;font-weight:680;letter-spacing:0;line-height:1;white-space:nowrap;display:inline-block}
+.logo::after{content:'';box-sizing:border-box;display:inline-block;width:.45em;height:.45em;margin-left:.07em;border-radius:50%;border:.07em solid var(--yelek);transition:border-width var(--hizli)}
+.logo.dolu::after{border-width:.225em}
+/* kadro: 7'ye 7, bos yer halka */
+.kadro{display:inline-flex;gap:.36em;align-items:center}
+.kadro i{width:1em;height:1em;border-radius:50%;background:var(--a,var(--yelek))}
+.kadro i.b{background:var(--b,var(--gece))}
+.kadro i.bos{background:none;box-shadow:inset 0 0 0 .2em var(--yelek)}
+.kadro i.b.bos{box-shadow:inset 0 0 0 .2em var(--b,var(--gece))}
+.kadro i:nth-child(8){margin-left:.6em}

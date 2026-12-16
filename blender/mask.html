@@ -1,0 +1,24 @@
+<!doctype html><meta charset=utf-8>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&display=block" rel=stylesheet>
+<style>*{margin:0}body{width:4000px;height:3000px;background:#000;position:relative;overflow:hidden;font-family:'Roboto Flex';font-stretch:25%;font-weight:680;color:#fff}
+.t{position:absolute;white-space:nowrap;line-height:1;letter-spacing:0;font-size:640px}
+svg{position:absolute;inset:0}</style>
+<div class=t id=a>Bir kişi</div><div class=t id=b>eksik</div>
+<svg width=4000 height=3000 fill=none stroke=#fff stroke-width=16><g id=lines></g><circle id=ring stroke=#f00 stroke-width=30 r=112 /></svg>
+<script>
+// 100px = 1 birim, merkez (2000,1500)
+const P=new URLSearchParams(location.search).get('p')==='dikey';
+const X=x=>2000+x*100,Y=y=>1500-y*100;
+const C=P?{fs:780,x:-7.5,b1:5.2,b2:-1.5}:{fs:800,x:-14.2,b1:2.0,b2:-4.9};
+document.fonts.load('680 100px "Roboto Flex"','şBirk').then(()=>document.fonts.ready).then(()=>{
+ const place=(el,b)=>{el.style.fontSize=C.fs+'px';el.style.left=X(C.x)+'px';
+  const s=document.createElement('span');s.style.cssText='display:inline-block;width:0;height:0';el.append(s);
+  el.style.top='0px';const bl=s.getBoundingClientRect().bottom;el.style.top=(Y(b)-bl)+'px';s.remove()};
+ place(a,C.b1);place(b,C.b2);
+ const r=b.getBoundingClientRect(),R=P?115:132;
+ const cx=r.right+R+(P?36:46),cy=Y(C.b2)-R+4;ring.setAttribute('cx',cx);ring.setAttribute('cy',cy);ring.setAttribute('r',R-13);
+ if(P)ring.setAttribute('stroke-width',26);
+ lines.innerHTML=P?`<path d="M0 ${Y(11.6)}H4000"/><circle cx=${X(1.4)} cy=${Y(-9)} r=560 />`
+  :`<path d="M0 ${Y(8.3)}H4000"/><path d="M${X(9.8)} ${Y(8.3)}V3000"/><circle cx=${X(9.8)} cy=${Y(-3.2)} r=440 />`;
+ document.title=JSON.stringify({ring:[(cx-2000)/100,(1500-cy)/100,R/100],a:[...['left','right']].map(k=>(a.getBoundingClientRect()[k]-2000)/100)});
+});</script>
