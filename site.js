@@ -5,7 +5,7 @@ const DIKEY={w:1170,h:2080,x:.75264,y:.39429,r:.057,kutu:[.095,.22,.82,.425],src
 const MACLAR=[['21.00','Moda Halı Saha','Forvet','900 m','180 TL'],['21.30','Fikirtepe Arena','Kaleci','1,8 km','160 TL'],['22.00','Kalamış Spor','Sol bek','2,4 km','200 TL'],['23.00','Göztepe Park','Fark etmez','3,1 km','150 TL']];
 const SAYI={'21.00':'21.00’de','21.30':'21.30’da','22.00':'22.00’de','23.00':'23.00’te'};
 const EKSIK=['forvet','kaleci','sol bek','bir oyuncu'];
-let A,secili=0;const gelen=new Set;
+let A,secili=0,yolda=false;const gelen=new Set;
 const kadro=`${Array.from({length:14},(_,i)=>`<i class="${i>6?'b':''}${i==6?' bos':''}"></i>`).join('')}`;
 document.querySelectorAll('[data-kadro]').forEach(e=>e.innerHTML=kadro);
 $('liste').innerHTML=MACLAR.map(([s,ad,m,km,tl],i)=>`<li style="--i:${i}"><button class="sat" aria-expanded="false"><time>${s}</time><span><b>${ad}</b><small>${m=='Fark etmez'?'Mevki fark etmez':m+' arıyor'}</small></span><span class="durum"></span></button>
@@ -28,15 +28,18 @@ function kamera(yer=S.dataset.yer){
 }
 const uygula=k=>$('saha').style.transform=`translate(${k.x}px,${k.y}px) scale(${k.s})`;
 function ciz(){
- const t=gelen.has(secili),[s,ad]=MACLAR[secili];S.classList.toggle('tamam',t);$('logo').classList.toggle('dolu',t);
-  $('cumle').innerHTML=t?`Kadro tamam<small>${SAYI[s]} ${ad}</small>`:`Bu akşam ${s}, ${ad}<small>13 kişi hazır, ${EKSIK[secili]} eksik</small>`;
+ const t=gelen.has(secili),[s,ad]=MACLAR[secili];S.classList.toggle('tamam',t);$('logo').classList.toggle('dolu',t&&!yolda);
+  $('cumle').innerHTML=t?`${yolda?'Geliyorsun':'Kadro tamam'}<small>${SAYI[s]} ${ad}</small>`:`Bu akşam ${s}, ${ad}<small>13 kişi hazır, ${EKSIK[secili]} eksik</small>`;
  $('gel').textContent=t?'Maçı gör':'Ben gelirim';$('ara').textContent=t?'Vazgeç':'Diğer maçlar';
  LI.forEach((l,i)=>{const v=gelen.has(i),a=i===secili;l.classList.toggle('acik',a);l.classList.toggle('var',v);l.querySelector('.sat').setAttribute('aria-expanded',a);l.querySelector('.kadro').children[6].classList.toggle('bos',!v);
   const mv=MACLAR[i][2],fe=mv=='Fark etmez';l.querySelector('small').textContent=fe?'Mevki fark etmez':v?mv:mv+' arıyor';l.querySelector('.sayi').innerHTML=(v?14:13)+'<small>/ 14 kişi</small>';l.querySelector('.durum').textContent=v?'Geliyorsun':a?'1 yer boş':MACLAR[i][3];l.querySelector('.d').textContent=v?'Vazgeç':'Ben gelirim'})
 }
-function gir(){if(gelen.has(secili))return;gelen.add(secili);ciz();film.currentTime=0;if(sakin)film.currentTime=film.duration||2.7;else if(!window.CEKIM)film.play().catch(()=>{})}
-function cik(){gelen.delete(secili);film.pause();ciz()}
-function sec(i){if(i===secili)return;const once=gelen.has(secili);secili=i;const t=gelen.has(i);if(t){film.currentTime=film.duration||2.7}else if(once)film.pause();ciz()}
+function gir(){if(gelen.has(secili))return;gelen.add(secili);yolda=!sakin;ciz();film.currentTime=0;if(sakin)film.currentTime=film.duration||2.7;else if(!window.CEKIM)film.play().catch(varis)}
+// son adam halkaya girince kadro tamamlanir
+function varis(){if(yolda){yolda=false;ciz()}}
+film.ontimeupdate=()=>{if(film.currentTime>film.duration-.45)varis()};film.onended=varis;
+function cik(){gelen.delete(secili);yolda=false;film.pause();ciz()}
+function sec(i){if(i===secili)return;const once=gelen.has(secili);secili=i;yolda=false;const t=gelen.has(i);if(t){film.currentTime=film.duration||2.7}else if(once)film.pause();ciz()}
 function yer(y,ani){S.classList.remove('acilis');S.dataset.yer=y;$('panel').inert=y!='maclar';$('alt').inert=y=='maclar';$('git').inert=y=='maclar';uygula(kamera(y))}
 const oku=()=>location.hash=='#maclar'?'maclar':'ana';
 LI.forEach((l,i)=>{l.querySelector('.sat').onclick=()=>sec(i);l.querySelector('.d').onclick=()=>gelen.has(i)?cik():gir()});

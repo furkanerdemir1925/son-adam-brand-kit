@@ -20,8 +20,6 @@ header,.alt,.panel{z-index:2}
 header{position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:1.15em 5.6%;pointer-events:none}
 header>*{pointer-events:auto}
 header .logo{font-size:2.15em}
-/* logodaki halka, son adam yerine varinca dolar */
-header .logo.dolu i{transition-delay:2s}
 .hap,.d{border:0;border-radius:1.15em;font-weight:600;letter-spacing:-.01em;cursor:pointer;transition:transform .25s var(--yay),background .2s,color .2s,opacity .3s}
 @supports (corner-shape:squircle){.hap,.d{border-radius:1.9em;corner-shape:squircle}}
 .hap{font-size:1.1em;padding:.75em 1.25em;background:#10180fb0;color:#fff}
