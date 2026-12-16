@@ -1,26 +1,23 @@
 /* son adam: marka degiskenleri */
 :root{
-  --hali:#27A05A;   /* zemin, sahanin kendisi */
-  --golge:#0B5A32;  /* halinin golgesi, yesil ustunde ikinci ton */
-  --cizgi:#F7F9F4;  /* kirec beyazi: yazi, saha cizgisi, kart */
-  --yelek:#FF4F9A;  /* yalniz bos yer, son adam ve ana buton */
-  --gece:#14233A;   /* metin ve yeleksiz takim */
-  --font:'Roboto Flex',Roboto,system-ui,sans-serif;
-  --dar:25%;        /* baslik ve logo: 680 */
-  --duz:100%;       /* metin: 450-600 */
-  --kose:14px;
-  --hizli:160ms; --dusus:800ms; --ease:cubic-bezier(.2,.8,.2,1);
+  --hali:#27A05A;   /* sahanin kendisi */
+  --derin:#0D4A2A;  /* golgede kalan hali: acik kart, ikinci yuzey */
+  --koyu:#0C2A1C;   /* metin */
+  --cizgi:#FBFAF1;  /* kirec beyazi: cizgi, panel */
+  --yelek:#FFDA1F;  /* fosforlu yelek: bos yer, son adam, ana buton */
+  --baslik:'Paytone One','Arial Black',sans-serif;
+  --metin:'Figtree',system-ui,sans-serif;
+  --kose:999px; --kart:26px;
+  --kamera:cubic-bezier(.72,0,.14,1); --yay:cubic-bezier(.3,1.5,.5,1); --cik:cubic-bezier(.2,.8,.2,1);
 }
-*{box-sizing:border-box;margin:0}
-body{font-family:var(--font);font-stretch:var(--duz);font-weight:500;color:var(--gece);-webkit-font-smoothing:antialiased}
-/* logo: cumlenin noktasi bos bir yerdir */
-.logo{font-stretch:25%;font-weight:680;letter-spacing:0;line-height:1;white-space:nowrap;display:inline-block}
-.logo::after{content:'';box-sizing:border-box;display:inline-block;width:.45em;height:.45em;margin-left:.07em;border-radius:50%;border:.07em solid var(--yelek);transition:border-width var(--hizli)}
-.logo.dolu::after{border-width:.225em}
+*,::before,::after{box-sizing:border-box}*{margin:0}
+body{font-family:var(--metin);font-weight:500;color:var(--koyu);-webkit-font-smoothing:antialiased}
+.logo{font-family:var(--baslik);font-weight:400;letter-spacing:-.01em;line-height:1;white-space:nowrap;display:inline-block}
+.logo i{display:inline-block;width:.58em;height:.58em;margin:0 .04em 0 .045em;border-radius:50%;border:.155em solid var(--o,var(--yelek));vertical-align:-.025em;transition:background .35s}
+.logo.dolu i{background:var(--o,var(--yelek))}
 /* kadro: 7'ye 7, bos yer halka */
-.kadro{display:inline-flex;gap:.36em;align-items:center}
-.kadro i{width:1em;height:1em;border-radius:50%;background:var(--a,var(--yelek))}
-.kadro i.b{background:var(--b,var(--gece))}
-.kadro i.bos{background:none;box-shadow:inset 0 0 0 .2em var(--yelek)}
-.kadro i.b.bos{box-shadow:inset 0 0 0 .2em var(--b,var(--gece))}
+.kadro{display:flex;gap:.36em;align-items:center}
+.kadro i{flex:none;width:1em;height:1em;border-radius:50%;background:var(--a,var(--yelek));border:.2em solid var(--a,var(--yelek));transition:background .35s}
+.kadro i.b{background:var(--b,var(--cizgi));border-color:var(--b,var(--cizgi))}
+.kadro i.bos{background:transparent}
 .kadro i:nth-child(8){margin-left:.6em}

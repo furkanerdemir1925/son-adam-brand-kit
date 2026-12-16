@@ -1,42 +1,29 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><title>son adam panolar</title>
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&display=block" rel="stylesheet"><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="app.css">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&family=Paytone+One&display=block" rel="stylesheet"><link rel="stylesheet" href="tokens.css">
 <style>
 body{width:2048px;background:#fff}section{position:relative;width:2048px;height:1152px;overflow:hidden}
 body[data-p] section{display:none}body[data-p=app] #app,body[data-p=marka] #marka,body[data-p=yazi] #yazi{display:block}
-.g{font-stretch:25%;font-weight:680;letter-spacing:0;line-height:.98}
-/* uygulama */
-#app{background:var(--yelek)}
-#app .g{position:absolute;left:118px;top:66px;font-size:262px;line-height:1;color:var(--gece)}
-#app .logo{position:absolute;left:118px;bottom:100px;font-size:92px;color:var(--gece)}#app .logo::after{border-color:var(--cizgi)}
-#app .govde{position:absolute;zoom:1.16}#app #t1{left:822px;top:62px}#app #t2{left:1276px;top:196px}
-/* marka: pano bir saha cizimi */
-#marka{background:repeating-linear-gradient(90deg,#27A05A 0 170.67px,#2BAA61 0 341.33px);color:var(--cizgi)}
-#marka svg.c{position:absolute;inset:0}
-#marka .logo.b{position:absolute;left:150px;top:430px;font-size:248px}
-#marka .ik{position:absolute;left:1080px;top:466px;width:220px;height:220px;border-radius:51px;overflow:hidden;box-shadow:0 24px 50px -12px #06341c99}
-#marka .ik img{width:136%;margin:-18%}
+.g{font-family:var(--baslik);letter-spacing:-.01em;line-height:1.02}
+#app{background:var(--yelek)}#app .g{position:absolute;left:118px;top:96px;font-size:128px}
+#app .logo{position:absolute;left:118px;bottom:104px;font-size:74px}#app .logo{--o:var(--cizgi)}
+#app img{position:absolute;width:474px;border-radius:64px;border:12px solid var(--koyu);box-shadow:0 40px 70px -24px #5a480099}#app .a{left:930px;top:64px}#app .b{left:1458px;top:176px}
+#marka{background:repeating-linear-gradient(90deg,#27A05A 0 170.67px,#2BAA61 0 341.33px);color:var(--cizgi)}#marka svg.c{position:absolute;inset:0}
+#marka .logo.k{position:absolute;left:130px;top:490px;font-size:158px}
+#marka .ik{position:absolute;left:1080px;top:466px;width:220px;height:220px;border-radius:51px;overflow:hidden;box-shadow:0 24px 50px -12px #06341c99}#marka .ik img{width:136%;margin:-18%}
 .oy{position:absolute;width:0;text-align:center}.oy i{display:block;border-radius:50%;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2)}
-.oy b{display:block;width:240px;margin:14px 0 0 -120px;font-size:26px;font-weight:700;line-height:1.2}.oy b span{display:block;font-weight:500;font-size:21px}
-/* yazi */
+.oy b{display:block;width:240px;margin:14px 0 0 -120px;font-size:27px;font-weight:750;line-height:1.2}.oy b span{display:block;font-weight:500;font-size:22px}
 #yazi{background:var(--cizgi)}#yazi .r{position:absolute;left:0;top:0;width:1000px;height:1152px;object-fit:cover;transform:scale(1.09);transform-origin:50% 100%;clip-path:inset(0 4.1% 0 4.1%)}
-#yazi .s{position:absolute;left:1084px;top:84px;right:84px}
-#yazi .h{font-size:540px;margin-left:-10px;line-height:1;margin-top:-70px}#yazi .abc{font-size:38px;line-height:1.32;font-weight:500;margin-top:44px;overflow-wrap:anywhere}
-#yazi .iki{display:flex;align-items:baseline;gap:56px;margin-top:40px;font-size:27px}#yazi .iki .gg{font-stretch:25%;font-weight:680;font-size:42px}
-#yazi .alt2{position:absolute;left:1084px;right:84px;bottom:84px;display:flex;flex-direction:column;gap:30px}
-#yazi .sr{display:flex;justify-content:space-between;align-items:center;font-size:27px;font-weight:600}#yazi .kadro{font-size:36px}
+#yazi .s{position:absolute;left:1104px;top:60px;right:84px}#yazi .h{font-size:370px;line-height:1.2;margin-left:-12px}
+#yazi .abc{font-size:37px;line-height:1.36;font-weight:500;overflow-wrap:anywhere;margin-top:52px}#yazi .iki{display:flex;gap:56px;align-items:baseline;margin-top:34px;font-size:29px}#yazi .iki .gg{font-family:var(--baslik);font-size:36px}
+#yazi .alt2{position:absolute;left:1104px;right:84px;bottom:84px;background:var(--derin);color:var(--cizgi);border-radius:40px;padding:40px 44px;display:flex;flex-direction:column;gap:26px}
+#yazi .sr{display:flex;justify-content:space-between;align-items:center;font-size:28px;font-weight:700}#yazi .kadro{font-size:30px}
 </style></head><body>
-<section id="app"><p class="g">Boş yeri<br>gör, dokun,<br>git.</p><span class="logo dolu">son adam</span><div class="govde" id="t1"></div><div class="govde" id="t2"></div></section>
-<section id="marka"><svg class="c" width="2048" height="1152" fill="none" stroke="#F7F9F4" stroke-width="7"><path d="M0 64H1984V1088H0"/><path d="M1190 64V1088"/><circle cx="1190" cy="576" r="196"/><path d="M1984 276H1690V876H1984M1984 420H1850V732H1984"/><path d="M1690 466a150 150 0 0 0 0 220"/><path d="M1954 64a30 30 0 0 0 30 30M1954 1088a30 30 0 0 1 30-30"/></svg>
- <span class="logo b">son adam</span><div class="ik"><img src="assets/ikon.jpg" alt=""></div>
- <div class="oy" style="left:1545px;top:250px;--s:150px"><i style="background:#F7F9F4"></i><b>Çizgi<span>#F7F9F4</span></b></div>
- <div class="oy" style="left:1545px;top:826px;--s:150px"><i style="background:#14233A"></i><b>Gece<span>#14233A</span></b></div>
- <div class="oy" style="left:1545px;top:538px;--s:150px"><i style="background:#FF4F9A"></i><b>Yelek<span>#FF4F9A</span></b></div>
- <div class="oy" style="left:1770px;top:340px;--s:104px"><i style="background:#27A05A;box-shadow:0 0 0 6px #F7F9F4"></i><b>Halı<span>#27A05A</span></b></div>
- <div class="oy" style="left:1770px;top:742px;--s:104px"><i style="background:#0B5A32"></i><b>Gölge<span>#0B5A32</span></b></div></section>
-<section id="yazi"><img class="r" src="assets/yakin.jpg" alt=""><div class="s"><p class="g h">şığö</p><p class="abc">AaBbCcÇçDdEeFfGgĞğHhIıİiJjKkLlMmNnOoÖöPpRrSsŞşTtUuÜüVvYyZz 0123456789</p><div class="iki"><span class="gg">Roboto Flex, dar 680</span><span>Roboto Flex, normal 500</span></div></div>
- <div class="alt2"><div class="sr"><span class="kadro" data-k="13"></span><span>Bir kişi eksik</span></div><div class="sr"><span class="kadro" data-k="11"></span><span>Üç kişi eksik</span></div><div class="sr"><span class="kadro" data-k="14"></span><span>Kadro tamam</span></div></div></section>
-<script src="app.js"></script><script>
-const p=new URLSearchParams(location.search).get('p');if(p)document.body.dataset.p=p;
-telefon(document.getElementById('t1'));telefon(document.getElementById('t2'),true);
-const B={13:[6],11:[6,12,13],14:[]};document.querySelectorAll('[data-k]').forEach(e=>e.innerHTML=Array.from({length:14},(_,i)=>`<i class="${i>6?'b':''}${B[e.dataset.k].includes(i)?' bos':''}"></i>`).join(''));
-</script></body></html>
+<section id="app"><p class="g">Boş yeri<br>gör, dokun,<br>git.</p><span class="logo" aria-label="son adam">s<i></i>n adam</span><img class="a" src="assets/tel-1.jpg" alt=""><img class="b" src="assets/tel-2.jpg" alt=""></section>
+<section id="marka"><svg class="c" width="2048" height="1152" fill="none" stroke="#FBFAF1" stroke-width="7"><path d="M0 64H1984V1088H0"/><path d="M1190 64V1088"/><circle cx="1190" cy="576" r="196"/><path d="M1984 276H1690V876H1984M1984 420H1850V732H1984"/><path d="M1690 466a150 150 0 0 0 0 220"/><path d="M1954 64a30 30 0 0 0 30 30M1954 1088a30 30 0 0 1 30-30"/></svg>
+ <span class="logo k" aria-label="son adam">s<i></i>n adam</span><div class="ik"><img src="assets/ikon.jpg" alt=""></div>
+ <div class="oy" style="left:1545px;top:250px;--s:150px"><i style="background:#FBFAF1"></i><b>Çizgi<span>#FBFAF1</span></b></div><div class="oy" style="left:1545px;top:538px;--s:150px"><i style="background:#FFDA1F"></i><b>Yelek<span>#FFDA1F</span></b></div><div class="oy" style="left:1545px;top:826px;--s:150px"><i style="background:#0C2A1C"></i><b>Koyu<span>#0C2A1C</span></b></div>
+ <div class="oy" style="left:1770px;top:340px;--s:104px"><i style="background:#27A05A;box-shadow:0 0 0 6px #FBFAF1"></i><b>Halı<span>#27A05A</span></b></div><div class="oy" style="left:1770px;top:742px;--s:104px"><i style="background:#0D4A2A"></i><b>Derin<span>#0D4A2A</span></b></div></section>
+<section id="yazi"><img class="r" src="assets/yakin.jpg" alt=""><div class="s"><p class="g h">şığö</p><p class="abc">AaBbCcÇçDdEeFfGgĞğHhIıİiJjKkLlMmNnOoÖöPpRrSsŞşTtUuÜüVvYyZz 0123456789</p><div class="iki"><span class="gg">Paytone One</span><span>Figtree</span></div></div>
+ <div class="alt2"><div class="sr"><span class="kadro" data-k="13"></span><span>Bir kişi eksik</span></div><div class="sr"><span class="kadro" data-k="14"></span><span>Kadro tamam</span></div></div></section>
+<script>const p=new URLSearchParams(location.search).get('p');if(p)document.body.dataset.p=p;
+document.querySelectorAll('[data-k]').forEach(e=>e.innerHTML=Array.from({length:14},(_,i)=>`<i class="${i>6?'b':''}${e.dataset.k==13&&i==6?' bos':''}"></i>`).join(''));</script></body></html>

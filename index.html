@@ -1,72 +1,21 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>son adam: Halı sahada eksik varsa</title><meta name="claude:search" content="Halı saha maçında eksik oyuncuyu bulan konsept uygulama son adam için landing hero. Çime boyalı Bir kişi eksik yazısı, boş bir pembe halka ve 3D oyuncular. Ben gelirim butonuna basınca son oyuncu düşüp kadroyu tamamlar. Uygulama anasayfası da var. Brand kit, landing page, football app concept."><meta name="description" content="Bu akşamki maçta boş kalan yeri gör, dokun, git.">
+<title>son adam: Halı sahada eksik varsa</title><meta name="claude:search" content="Halı saha maçında eksik oyuncuyu bulan konsept uygulama son adam. Çime boyalı Bir kişi eksik yazısı, boş sarı bir halka ve 3D oyuncular. Ben gelirim butonuna basınca son oyuncu düşer, takım sevinir. Maçlar görünümü aynı sahanın üstüne açılır. Brand kit, landing page, football app concept.">
+<meta name="description" content="Bu akşamki maçta boş kalan yeri gör, dokun, git."><meta name="theme-color" content="#0D4A2A">
 <meta property="og:title" content="son adam"><meta property="og:description" content="Bu akşamki maçta boş kalan yeri gör, dokun, git."><meta property="og:url" content="https://furkanerdemir1925.github.io/son-adam-brand-kit/"><meta property="og:image" content="https://furkanerdemir1925.github.io/son-adam-brand-kit/assets/kart.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tokens.css">
-<style>
-html,body{height:100%;overflow:hidden;background:var(--golge)}
-.hero{position:relative;height:100svh;min-height:520px;overflow:hidden;color:var(--cizgi);--u:clamp(13px,min(1.04vw,1.85vh),26px);font-size:var(--u)}
-.saha{position:absolute;transform-origin:0 0}
-.saha img,.saha canvas{position:absolute;display:block}
-.saha img{inset:0;width:100%;height:100%}
-.saha img[hidden]{display:none}
-.saha .dolu{opacity:0;transition:opacity .35s}
-.halka{position:absolute;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;transform:translate(-50%,-50%)}
-.halka::before{content:'';position:absolute;inset:0;border-radius:50%;border:3px solid var(--yelek);transform:scale(var(--ps,1));opacity:var(--po,0)}
-.halka:focus-visible{outline:3px solid var(--cizgi);outline-offset:6px}
-.tamam .halka{pointer-events:none}.tamam .halka::before{display:none}
-nav{position:absolute;inset:0 0 auto;display:flex;align-items:center;gap:2.2em;padding:1.5em 8.2% 0 8.2%}
-nav .logo{font-size:2.7em;margin-right:auto;color:var(--cizgi);text-decoration:none}
-nav a{color:inherit;text-decoration:none;font-weight:600}
-nav a:not(.logo):hover{text-decoration:underline;text-underline-offset:.3em}
-.alt{position:absolute;left:8.2%;bottom:4.6%;width:34em;max-width:84%}
-.alt p{font-size:1.5em;line-height:1.35;font-weight:550;text-wrap:balance;min-height:2.7em}
-.alt .kadro{font-size:1em;margin-bottom:.75em;--b:var(--gece);--a:var(--yelek)}
-.alt .kadro i{transition:background .2s}
-.dugme{display:flex;gap:.7em;margin-top:1em}
-button.d{font:inherit;font-size:1.2em;font-weight:700;border:0;border-radius:var(--kose);padding:.85em 1.35em;cursor:pointer;background:var(--yelek);color:var(--gece);transition:transform var(--hizli) var(--ease),background var(--hizli)}
-button.d.iki{background:var(--cizgi)}
-button.d:hover{transform:translateY(-2px)}button.d:active,button.d.bas{transform:scale(.96)}
-button.d:focus-visible,nav a:focus-visible{outline:3px solid var(--cizgi);outline-offset:3px;border-radius:var(--kose)}
-.ort::after{content:'';position:absolute;inset:62% 0 0;background:linear-gradient(#0B5A3200,#0B5A32 55%)}.alt,nav{z-index:1}
-.gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media (max-aspect-ratio:13/10){
- .hero{--u:clamp(13px,3.9vw,22px)}nav{padding:1.6em 6% 0}nav a:not(.logo):not(.son){display:none}
- .alt{left:6%;bottom:4.5%;width:auto;max-width:88%}.alt p{font-size:1.3em}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head><body>
-<main class="hero" id="hero">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&family=Paytone+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css?v=2"><link rel="stylesheet" href="site.css?v=2"></head>
+<body><main class="sayfa" id="sayfa" data-yer="ana">
  <h1 class="gizli">Bir kişi eksik.</h1>
- <div class="saha" id="saha"><img id="bos" alt="Çimin üstüne boyalı Bir kişi eksik yazısı ve cümlenin noktasındaki boş halkaya bakan on üç oyuncu"><img class="dolu" id="dolu" alt="" hidden><canvas id="tuval" width="1100" height="1152"></canvas>
-  <button class="halka" id="halka" aria-label="Boş yere geç"></button></div>
- <nav aria-label="Sayfa"><a class="logo" href="#" aria-label="son adam">son adam</a><a href="app.html">Maçlar</a><a class="son" href="app.html">Uygulamayı gör</a></nav>
- <div class="alt"><div class="kadro" id="kadro" role="img" aria-label="Kadro: 14 kişiden 13’ü tamam"></div>
-  <p id="metin" aria-live="polite"></p>
-  <div class="dugme"><button class="d" id="gel">Ben gelirim</button><button class="d iki" id="ara">Maç kur</button></div></div>
-</main>
-<script>
-const $=i=>document.getElementById(i),sakin=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const G={w:2048,h:1152,x:.46502,y:.6485,r:.0432,src:'assets/hero.jpg'},D={w:1170,h:2080,x:.76087,y:.46045,r:.063,src:'assets/dikey.jpg'};
-const N=24,kareler=[];let A,tamam=false;
-$('kadro').innerHTML=Array.from({length:14},(_,i)=>`<i class="${i>6?'b':''}${i==6?' bos':''}"></i>`).join('');
-for(let i=0;i<N;i++){const im=new Image;im.src=`assets/dusus/d${String(i).padStart(2,'0')}.jpg`;kareler.push(im)}
-function yerles(){const W=$('hero').clientWidth,H=$('hero').clientHeight,n=W/H<1.3?D:G;
- if(n!==A){A=n;$('bos').src=n.src;$('dolu').hidden=n!==D;if(n===D)$('dolu').src='assets/dikey-dolu.jpg';$('tuval').style.display=n===D?'none':''}
- let s=Math.max(W/n.w,H/n.h),w=n.w*s,h=n.h*s,S=$('saha').style,x=0,y=(H-h)/2;
- if(n===D){w=Math.min(w,W/.86);x=(W-w)*.5;y=-Math.min(h-H,h*.085)} // yazi telefonda kesilmesin
- S.width=w+'px';S.height=h+'px';S.left=x+'px';S.top=y+'px';$('hero').classList.toggle('ort',y<-40&&n===D);
- const c=$('tuval').style;c.left=500/2048*100+'%';c.top=0;c.width=1100/2048*100+'%';c.height='100%';
- const b=$('halka').style;b.left=n.x*100+'%';b.top=n.y*100+'%';b.width=n.r*2*w+'px';b.height=n.r*2*w*.87+'px'}
-function kare(k){const x=$('tuval').getContext('2d');x.clearRect(0,0,1100,1152);if(k>=0&&kareler[k].complete&&kareler[k].naturalWidth){x.drawImage(kareler[k],0,0);
-  // yan kenarlari yumusat
-  x.globalCompositeOperation='destination-in';const g=x.createLinearGradient(0,0,1100,0);[[0,'#0000'],[.08,'#000'],[.92,'#000'],[1,'#0000']].forEach(q=>g.addColorStop(...q));x.fillStyle=g;x.fillRect(0,0,1100,1152);x.globalCompositeOperation='source-over'}}
-function durum(t){tamam=t;$('hero').classList.toggle('tamam',t);$('dolu').style.opacity=t?1:0;
- $('kadro').children[6].classList.toggle('bos',!t);$('kadro').setAttribute('aria-label',t?'Kadro: 14 kişi tamam':'Kadro: 14 kişiden 13’ü tamam');document.querySelector('nav .logo').classList.toggle('dolu',t);
- $('metin').innerHTML=t?'Kadro tamam. 21.00’de Moda Halı Saha’da görüşürüz.':'Bu akşam 21.00, Moda Halı Saha. On üç kişi sahada, bir yer boş.';
- $('gel').textContent=t?'Yol tarifi al':'Ben gelirim';$('ara').textContent=t?'Vazgeç':'Maç kur'}
-function nabiz(t){const u=(t%1.8)/1.8;$('halka').style.setProperty('--ps',1+u*.75);$('halka').style.setProperty('--po',(1-u)*.9)}
-function dus(){if(tamam)return;durum(true);if(A===D)return;if(sakin)return kare(N-1);const t0=performance.now();(function f(n){const k=Math.floor((n-t0)/1000*30);kare(Math.min(k<0?0:k,N-1));if(k<N-1)requestAnimationFrame(f)})(t0)}
-$('halka').onclick=dus;$('gel').onclick=()=>tamam?location.href='app.html':dus();$('ara').onclick=()=>{if(tamam){durum(false);kare(-1)}else location.href='app.html'};
-durum(false);yerles();addEventListener('resize',yerles);
-const elle=location.search.includes('video');if(!sakin&&!elle)(function f(n){nabiz(n/1000);requestAnimationFrame(f)})(0);
-</script></body></html>
+ <div class="saha" id="saha">
+  <img id="bos" alt="Çimin üstüne boyalı Bir kişi eksik yazısı ve cümlenin noktasındaki boş halkaya bakan on üç oyuncu">
+  <video id="film" muted playsinline preload="auto" aria-hidden="true"></video>
+  <button class="halka" id="halka" aria-label="Boş yere geç"></button>
+ </div>
+ <header><a class="logo" id="logo" href="#ana" aria-label="son adam, ana sayfa">s<i></i>n adam</a><a class="hap" id="git" href="#maclar">Maçlar</a></header>
+ <section class="alt" id="alt"><div class="kadro" data-kadro></div><p id="cumle" aria-live="polite"></p>
+  <div class="dugme"><button class="d" id="gel"></button><button class="d iki" id="ara"></button></div></section>
+ <aside class="panel" id="panel" aria-label="Bu akşamki maçlar">
+  <div class="bas"><a class="geri" href="#ana" aria-label="Maçları kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5.500M11.500 5.500 5 12l6.500 6.500"/></svg></a><h2>Bu akşam</h2><span>Kadıköy</span></div>
+  <ol id="liste"></ol>
+ </aside>
+</main><script src="site.js?v=2"></script></body></html>
