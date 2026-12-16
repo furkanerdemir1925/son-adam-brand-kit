@@ -1,7 +1,7 @@
 const $=i=>document.getElementById(i),S=$('sayfa'),film=$('film'),sakin=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // art: en, boy, halka merkezi ve yaricapi, yazinin kapladigi kutu (hepsi 0-1)
-const YATAY={w:2048,h:1152,x:.55543,y:.55628,r:.0415,kutu:[.055,.13,.61,.63],src:'assets/hero.jpg?v=3',film:'assets/top.mp4'};
-const DIKEY={w:1170,h:2080,x:.75264,y:.39429,r:.057,kutu:[.095,.22,.82,.425],src:'assets/dikey.jpg?v=3',film:'assets/top-dikey.mp4'};
+const YATAY={w:2048,h:1152,x:.55543,y:.55628,r:.0415,kutu:[.055,.13,.61,.63],src:'assets/hero.jpg?v=5',film:'assets/kos.mp4'};
+const DIKEY={w:1170,h:2080,x:.75264,y:.39429,r:.057,kutu:[.095,.22,.82,.425],src:'assets/dikey.jpg?v=5',film:'assets/kos-dikey.mp4'};
 const MACLAR=[['21.00','Moda Halı Saha','Forvet','900 m','180 TL'],['21.30','Fikirtepe Arena','Kaleci','1,8 km','160 TL'],['22.00','Kalamış Spor','Sol bek','2,4 km','200 TL'],['23.00','Göztepe Park','Fark etmez','3,1 km','150 TL']];
 const SAYI={'21.00':'21.00’de','21.30':'21.30’da','22.00':'22.00’de','23.00':'23.00’te'};
 const EKSIK=['forvet','kaleci','sol bek','bir oyuncu'];
@@ -34,9 +34,9 @@ function ciz(){
  LI.forEach((l,i)=>{const v=gelen.has(i),a=i===secili;l.classList.toggle('acik',a);l.classList.toggle('var',v);l.querySelector('.sat').setAttribute('aria-expanded',a);l.querySelector('.kadro').children[6].classList.toggle('bos',!v);
   const mv=MACLAR[i][2],fe=mv=='Fark etmez';l.querySelector('small').textContent=fe?'Mevki fark etmez':v?mv:mv+' arıyor';l.querySelector('.sayi').innerHTML=(v?14:13)+'<small>/ 14 kişi</small>';l.querySelector('.durum').textContent=v?'Geliyorsun':a?'1 yer boş':MACLAR[i][3];l.querySelector('.d').textContent=v?'Vazgeç':'Ben gelirim'})
 }
-function gir(){if(gelen.has(secili))return;gelen.add(secili);ciz();film.currentTime=0;if(sakin)film.currentTime=film.duration||1.4;else if(!window.CEKIM)film.play().catch(()=>{})}
+function gir(){if(gelen.has(secili))return;gelen.add(secili);ciz();film.currentTime=0;if(sakin)film.currentTime=film.duration||2.7;else if(!window.CEKIM)film.play().catch(()=>{})}
 function cik(){gelen.delete(secili);film.pause();ciz()}
-function sec(i){if(i===secili)return;const once=gelen.has(secili);secili=i;const t=gelen.has(i);if(t){film.currentTime=film.duration||1.4}else if(once)film.pause();ciz()}
+function sec(i){if(i===secili)return;const once=gelen.has(secili);secili=i;const t=gelen.has(i);if(t){film.currentTime=film.duration||2.7}else if(once)film.pause();ciz()}
 function yer(y,ani){S.classList.remove('acilis');S.dataset.yer=y;$('panel').inert=y!='maclar';$('alt').inert=y=='maclar';$('git').inert=y=='maclar';uygula(kamera(y))}
 const oku=()=>location.hash=='#maclar'?'maclar':'ana';
 LI.forEach((l,i)=>{l.querySelector('.sat').onclick=()=>sec(i);l.querySelector('.d').onclick=()=>gelen.has(i)?cik():gir()});
